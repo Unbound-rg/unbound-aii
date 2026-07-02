@@ -1,0 +1,57 @@
+# Cloudflare Pages configuration
+# ============================================
+# This file is auto-detected by Cloudflare Pages
+# when you connect your GitHub repo.
+# You can also set these values in the dashboard.
+
+# Build command — produces static `out/` folder
+command = "npm run build:cloudflare"
+
+# Output directory (relative to project root)
+output_directory = "out"
+
+# Node.js version
+# Cloudflare Pages supports Node 18 and 20
+[build.environment]
+NODE_VERSION = "20"
+NPM_FLAGS = "--legacy-peer-deps"
+
+# ============================================
+# Redirects & Rewrites
+# ============================================
+# Next.js static export uses trailing slashes, so all routes
+# resolve to /index.html automatically. No special redirects
+# needed.
+
+# ============================================
+# Headers (security + caching)
+# ============================================
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600"

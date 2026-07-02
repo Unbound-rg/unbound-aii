@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects (alternative to _headers)
+# Format: source destination status
+# https://developers.cloudflare.com/pages/configuration/redirects/
+
+# No redirects needed for this static site.
+# All routes resolve to /index.html because Next.js
+# is configured with output: "export" + trailingSlash: true.
